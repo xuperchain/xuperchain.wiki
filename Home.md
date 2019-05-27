@@ -18,4 +18,4 @@ Welcome to the xuperunion wiki!
 
 |版本号|发布时间|下载地址|
 |---|---|---|
-|v3.1|2019-5-24|https://github.com/xuperchain/xuperunion|
+|v3.1|2019-5-24|https://github.com/xuperchain/xuperunion/releases/tag/v3.1.0|
