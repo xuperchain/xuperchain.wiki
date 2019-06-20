@@ -6,14 +6,14 @@ XuperUnion is the first open source project under the XuperChain system and the 
 
 Through the creative XuperModel model, it implements the parallel execution and verification of smart contracts. Through the self-developed WASM virtual machine, it achieves the ultimate optimization at the instruction set level. In terms of architecture, modular and pluggable design provides high flexibility for users to build their blockchain solutions for various business scenarios. With the unique XuperBridge technology, multi-language virtual machines can be plugged in to support rich contract development languages. 
 
-In terms of network capabilities, XuperUnion has the ability to deploy globally, communication between nodes is based on encrypted P2P network, supports large-scale nodes, and the underlying ledger supports fork management, automatic convergence consistency, and TDPOS algorithm ensures rapid consensus under large-scale nodes. In terms of account security, XuperUnion has a built-in multiple private keys protected account system that supports flexible strategies such as weight accumulation and set operations.
+In terms of network capabilities, XuperUnion has the ability to deploy globally, communication between nodes is based on encrypted P2P network, supports large-scale nodes. And the underlying ledger supports fork management, automatic convergence consistency. And the consensus algorithm of TDPOS ensures rapid consensus under large-scale nodes. In terms of account security, XuperUnion has a built-in multiple private keys protected account system that supports flexible strategies such as weight accumulation and set operations.
 
 # 2. Key Concepts
 ## 2.1 XuperUnion
-XuperUnion is a modular and pluggable blockchain architecture with highlight features on high performance, solid security, high scalability, multi-language smart contract development and good flexibility.
+XuperUnion is a modular and pluggable blockchain architecture with ingenious features on high performance, solid security, high scalability, multi-language smart contract development and good flexibility.
 
 ## 2.2 Super Node
-Super node is a distributed computing and storage architecture for XuperChain nodes. The entity of the super node can be an organization, a company or a government department. The internal of the super node is a distributed network but it represented as a single node in XuperChain network. The super node participates in the accounting right competition to ensure the efficiency of the whole network operation. Super node technology utilize supercomputer and distributed architecture, break through the single machine limitation, solve the blockchain network computing power and storage problems, and make the node have unlimited computing power and storage power.
+Super node is a distributed computing and storage architecture for XuperChain nodes. The entity of the super node can be an organization, a company or a government department. The internal of the super node is a distributed network but it was represented as a single node in XuperChain network. The super node participates in the accounting right competition to ensure the efficiency of the whole network operation. Super node technology utilizes supercomputer and distributed architecture, breaks the single machine limitation, solves the blockchain network computing power and storage problems, and makes the node has unlimited computing power and storage power.
 
 ### 2.2.1 Storage 
 
