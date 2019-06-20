@@ -153,6 +153,7 @@ Among them, the contents of account.des are as follows
 ```
 ### 3.2.4 Frequently Asked Questions
 * tdpos default consensus, xuper.json file is as follows:
+
 ```json
 {
     "version" : "1"
