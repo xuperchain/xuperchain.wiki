@@ -68,17 +68,17 @@ The main directories are data, logs, conf, plugins, and the binary files are xch
 Directory name|function|remarks
 -----|:--:|---:
 Node/|root node directory|
------/conf|xchain.yaml: configuration information of the xchain service, plugins.conf: configuration information of the plugin | prevent conflicts, modify the port number as needed during deployment
------/data|Data storage directory, Genesis block information, and examples of consensus and contract|
------/-----/blockchain|book directory|
------/-----/keys|Address of this node, uniqueness|
------/-----/netkeys|Network ID of this node, uniqueness|
------/-----/config|Founding consensus using tdpos mode, specifying a single address has the right to block |
------/logs|Program log directory|
------/plugins|so storage directory|
------/xchain|Service Binary Files|
------/xchain-cli|Client Tools|
------/wasm2c|wasm tools|
+--/conf|xchain.yaml: configuration information of the xchain service, plugins.conf: configuration information of the plugin | prevent conflicts, modify the port number as needed during deployment
+--/data|Data storage directory, Genesis block information, and examples of consensus and contract|
+--/--/blockchain|book directory|
+--/--/keys|Address of this node, uniqueness|
+--/--/netkeys|Network ID of this node, uniqueness|
+--/--/config|Founding consensus using tdpos mode, specifying a single address has the right to block |
+--/logs|Program log directory|
+--/plugins|so storage directory|
+--/xchain|Service Binary Files|
+--/xchain-cli|Client Tools|
+--/wasm2c|wasm tools|
 
 #### 3.2.1.3 Creating a chain
 ```bash
@@ -695,7 +695,7 @@ The XuperUnion configuration file has three priority levels for reading by defau
  - Configuration file: By reading the configuration file, you can override the default parameter configuration in the system. The default configuration file is ./conf/xchain.yaml;
  - Startup parameters: There are some parameters that support the setting of the startup parameters. This setting mode has the highest priority and will overwrite the configuration items in the configuration file.
 
-   ```
+```
     Log:
       Filepath: logs // log output directory
       Filename: xchain // log file name
