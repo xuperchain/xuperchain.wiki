@@ -777,3 +777,23 @@ The XuperUnion configuration file has three priority levels for reading by defau
 ![XuperUnion System Architecture](https://imgsa.baidu.com/forum/w%3D580/sign=7529da7f38d12f2ece05ae687fc3d5ff/775ecda0cd11728b49d5378ac6fcc3cec2fd2c79.jpg)
 
 
+## 8.1 Is XuperUnion completely anonymous?
+XuperUnion includes regular AK and contract accounts. Creating a normal AK is free, and creating a contract account requires consumption of Gas. It is completely anonymous for AK operations, and contract accounts are usually tied to several contracts, and the anonymity is worse than AK.
+
+## 8.2 What is the time for XuperUnion to release?
+XuperUnion supports pluggable consensus algorithms, and the default consensus algorithm is TDPOS. For the TDPOS consensus algorithm, the block time is determined by period, alternate_interval, term_interval. Term_interval indicates the time interval for replacing the wheel. The alternate_interval indicates the different candidate replacement interval in each round. The period indicates the internal candidate block interval of the same candidate.
+For the Pow algorithm, the block time is determined indirectly by configuring the block difficulty. For the Single algorithm, the block time depends on the configuration parameters in the configuration file.
+
+## 8.3 Is XuperUnion safe?
+XuperUnion generates a random number and generates a private key and corresponding public key through an elliptic curve algorithm. After SHA256 hashing the public key, use Ripemd160 to generate a hash digest, then use base58 to generate an address, and the public key cannot be used to derive the private key. The address cannot derive the public key. Anonymity is better. At the same time, XuperUnion has developed and implemented a set of permission system based on contract account. Through multi-private key protection, the rich permission model guarantees the security of contract calls.
+
+## 8.4 XuperUnion transaction timing chart
+The flow chart of the transaction is as follows:
+![Transaction flow_chart](https://raw.githubusercontent.com/Xuper-Deps/materials/master/images/posttx.jpg)
+
+The transaction timing chart is as follows:
+
+![Transaction flow](https://github.com/ToWorld/xuperchain-image/blob/master/Transaction-flow.png)
+
+In XuperUnion, Transaction is divided into ordinary Transaction and Contract Transaction. The normal Transaction includes SelectUTXO+PostTx, and the contract Transaction includes PreExec (pre-execution) + SelectUTXO+PostTx.
+
