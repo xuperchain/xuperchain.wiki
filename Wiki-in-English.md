@@ -232,3 +232,167 @@ The account.json template is as follows:
     }
 }
 ```
+
+### 3.3.2 Management Contract Account/Contract Method ACL
+#### 3.3.2.1 Reset the ACL of an account/contract method
+Take the multisig command
+
+Step1: Prepare the ACL json file. The json file has a new ACL configuration. The file name is acl_new.json.
+
+Step2: Generate the original transaction for acl_new.json
+
+------
+> * First check if the balance of the contract account is sufficient: *
+> *./xchain-cli account balance XC1111111111111111@xuper*
+
+> * If not enough, you can transfer the current personal account (data/keys/address) assets to the contract account*
+------
+```
+./xchain-cli multisig gen --desc acl_new.json --from XC1111111111111111@xuper
+```
+
+Step3: Sign the newly generated original transaction using the old acl permission model (assuming the members of the old permission model include bob and alice)
+```
+./xchain-cli multisig sign --keys data/account/bob --output bob.sign
+./xchain-cli multisig sign --keys data/account/alice --output alice.sign
+```
+
+Step4: post the signed transaction
+```
+./xchain-cli multisig send --tx tx.out bob.sign,alice.sign bob.sign,alice.sign
+```
+
+#### 3.3.2.2 Querying an account's Acl
+./xchain-cli acl query --account XC1111111111111111@xuper
+#### 3.3.2.3 Querying a contract method for Acl
+./xchain-cli acl query --contract contractName --method methodName
+### 3.3.3 Frequently Asked Questions
+#### 3.3.3.1 When creating a contract account and resetting the ACL of the contract account/contract method, the case of the configuration file:
+```
+a. Create a contract account, the configuration file is as follows:
+{
+    "module_name": "xkernel",
+    "method_name": "NewAccount",
+    "args" : {
+        "account_name": "1111111111111111",
+        "acl": "{\"pm\": {\"rule\": 1,\"acceptValue\": 0.6},\"aksWeight\": {\"AK1\": 0.5,\"AK2\" : 0.5}}"
+    }
+}
+b. Reset the ACL of the contract account. The configuration file is as follows:
+{
+    "module_name": "xkernel",
+    "method_name": "SetAccountAcl",
+    "args" : {
+        "account_name": "XC1111111111111111@xuper",
+        "acl": "{\"pm\": {\"rule\": 1,\"acceptValue\": 0.6},\"aksWeight\": {\"AK1\": 0.5,\"AK2\" : 0.5}}"
+    }
+}
+c. Reset the ACL of the contract method. The configuration file is as follows:
+{
+    "module_name": "xkernel",
+    "method_name": "SetMethodAcl",
+    "args" : {
+        "contract_name": "math",
+        "method_name": "transfer",
+        "acl": "{\"pm\": {\"rule\": 1,\"acceptValue\": 0.6},\"aksWeight\": {\"AK1\": 0.5,\"AK2\" : 0.5}}"
+    }
+}
+```
+
+## 3.4 Smart Contract Development
+
+### 3.4.1 Writing a contract
+Reference source code examples contractsdk/cpp/example/counter.cc
+          Contractsdk/go/example/counter/counter.go
+Mainly implement any method of a struct to implement your own logic
+### 3.4.2 wasm contract
+#### 3.4.2.1 Deployment contract
+##### 3.4.2.1.1 Compiling
+Note that the contract compilation environment is consistent with the source build environment.
+```bash
+#c++ language smart contract
+#Dependent docker environment
+Cd contractsdk/cpp
+Sh build.sh
+```
+In the current directory build, rename the compiled contract binary counter.wasm to counter and put it in a directory node/data/, which is arbitrary.
+
+**Involved in the contract operation will consume gas, need to pay a tip, when you are not sure how much fee to spend at the beginning, you can first add no parameter --fee, execute the prompt need to consume the gas value, the second time specify >=gas Quantity, **
+
+##### 3.4.2.1.2 Deployment
+**Before the contract is used, the account used must be reserved in advance**
+```bash
+#方便方式
+## Under the account, AK is your own, create a good account in advance, and ensure that there is money under the account.
+Check if the contract account balance is sufficient: ./xchain-cli account balance XC1111111111111111@xuper
+If not enough, you can transfer the assets of the current personal account (data/keys/address) to the contract account:
+./xchain-cli transfer --to XC1111111111111111@xuper --amount 100000
+
+# c语言 contract
+./xchain-cli wasm deploy --account XC1111111111111111@xuper --cname counter -H localhost:37101 data/counter -a '{"creator":"xchain"}'
+#Multi-signature scene
+## Maintain the address of the cooperation required by data/acl/addrs in advance
+# c语言 contract
+./xchain-cli wasm deploy --account XC1111111111111111@xuper --cname counter -H localhost:37101 -m data/counter -a '{"creator":"xchain"}'
+## Follow-up See 3.2.3.6 Subsequent check, sign, send scenarios for multi-signature transactions
+```
+#### 3.4.2.2 Calling the contract
+```bash
+# --method refers to the method in the contract sample
+#c++ contract
+./xchain-cli wasm query -a '{"key":"counter"}' --method get -H localhost:37101 counter
+#方便方式
+#c++ contract
+./xchain-cli wasm invoke -a '{"key":"counter"}' --method increase -H localhost:37101 counter
+#Multi-signature scene
+#参考Deploying Multi-Signature Scenarios
+./xchain-cli wasm invoke -a '{"key":"counter"}' --method increase -H localhost:37101 counter -m
+```
+```bash
+### go language part
+#编译
+#go language smart contract, in the current smart contract directory
+GOOS=js GOARCH=wasm go build
+#方便方式
+./xchain-cli wasm deploy --account XC1111111111111111@xuper --cname counter -H localhost:37101 -a '{"creator":"xchain"}' data/counter --runtime go
+#Multi signature
+./xchain-cli wasm deploy --account XC1111111111111111@xuper --cname counter -H localhost:37801 -m -a '{"creator":"xchain"}' data/counter
+./xchain-cli wasm query -a '{"key":"counter"}' --method get -H localhost:37101 counter
+./xchain-cli wasm invoke -a '{"key":"counter"}' --method increase -H localhost:37101 counter
+```
+### 3.4.3 Access Rights Management
+ACL control of contract method See 3.3.3 Setting contract method permission example
+
+## 3.5 Multi-node network construction
+Before reading this section, please read Section 5.2, “Single Node Network”. Section 5.2 describes the creation of a single-node network. On this basis, build a multi-node network with SINGLE consensus. Other nodes only need to add the p2p network **bootNodes** configuration. If you want to build a chain of TDPoS consensus, you only need to modify the ** "genesis_consensus" ** configuration parameter in the Genesis block parameters. The relevant steps will be described in detail below.
+### 3.5.1 p2p network configuration
+
+1. Assume that a network of three nodes is built, and two nodes node2 and node3 are added on the basis of a single node;
+2. Create a deployment path for node2 and node3, and build each node's own deployment directory according to 5.2.1.2.
+3. Query the netUrl of the node and get the node netUrl
+   ```
+   ./xchain-cli netUrl get -H 127.0.0.1:37101
+   ```
+4. Add the node's netUrl to the bootNodes in the p2pv2 configuration of node2 and node3 as follows:
+   ```
+   p2pV2:
+     // port is the port that the node p2p network listens to. If you deploy on a machine, note that the port configuration does not conflict. The node configuration is 47101, node2 and node3 can be set to 47102 and 47103 respectively.
+     Port: 47102
+// The node joins the link information of the seed node connected to the network.
+     bootNodes:
+       - "/ip4/127.0.0.1/tcp/47101/p2p/QmVxeNubpg1ZQjQT8W5yZC9fD7ZB1ViArwvyGUB53sqf8e"
+   ```
+5. Set the ports exposed by the node2 and node3 node RPC services.
+   ```
+   // port is the port that the RPC service listens on when the node starts. If you deploy on a machine, note that the port configuration does not conflict. The node configuration is :37101, node2 and node3 can be set to :37102 and :37103 respectively.
+   tcpServer:
+     Port: :37102
+   ```
+6. Start node2 and node3, check whether the service is normal:
+   ```
+   ./xchain-cli status -H 127.0.0.1:37102
+   ./xchain-cli status -H 127.0.0.1:37103
+   ```
+   If the nodes are consistent in height, the network starts successfully.
+
+
