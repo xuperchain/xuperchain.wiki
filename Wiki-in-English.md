@@ -21,7 +21,7 @@ Super node stores complete information on all historical transactions. As a resu
 
 XuperUnion's underlying KV storage engine has the following main features:
 
-- Transactional table system: flattening by prefix encoding, support for multi-chain + multi-table, and guarantee atomicity of cross-chain transactions;
+- Transactional table system: flattening by prefix encoding, supports for multi-chain and multi-table, and guarantees atomicity of cross-chain transactions;
 
 - Multi-disk technology: realizes the virtual mapping layer of KV storage engine to the underlying file system, supports single-machine multi-disk storage, and supports large-capacity data storage;
 
