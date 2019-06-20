@@ -1,4 +1,5 @@
 Welcome to the xuperunion wiki!
+[English Version](https://github.com/xuperchain/xuperunion/wiki/Wiki-in-English)
 
 ## Wiki目录
 
