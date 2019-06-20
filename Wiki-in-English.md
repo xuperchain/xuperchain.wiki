@@ -404,19 +404,21 @@ Before reading this section, please read Section 5.2, “Single Node Network”.
      bootNodes:
        - "/ip4/127.0.0.1/tcp/47101/p2p/QmVxeNubpg1ZQjQT8W5yZC9fD7ZB1ViArwvyGUB53sqf8e"
    ```
+
 5. Set the ports exposed by the node2 and node3 node RPC services.
-   ```
+   
+```
    // port is the port that the RPC service listens on when the node starts. If you deploy on a machine, note that the port configuration does not conflict. The node configuration is :37101, node2 and node3 can be set to :37102 and :37103 respectively.
    tcpServer:
      Port: :37102
    ```
 6. Start node2 and node3, check whether the service is normal:
-   ```
+   
+```
    ./xchain-cli status -H 127.0.0.1:37102
    ./xchain-cli status -H 127.0.0.1:37103
    ```
-   If the nodes are consistent in height, the network starts successfully.
-
+If the nodes are consistent in height, the network starts successfully.
 
 ### 3.5.2 Building a TDPoS Consensus Network
 3.5.1 is to build a multi-node network with SINGLE consensus. The miner node in the network is node. The XuperUnion system supports pluggable consensus, and by modifying the parameters of the Genesis block, a TDPoS chain can be created. The difference between the following creation block configuration and the single-node creation block configuration is the `config` configuration of the Genesis consensus parameter `genesis_consensus`. The detailed configuration of each configuration parameter is as follows:
