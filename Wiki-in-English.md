@@ -199,7 +199,7 @@ Among them, the contents of account.des are as follows
 
 * tdpos default consensus, xuper.json file is as follows:
 
-```json
+```
 {
     "version" : "1"
     , "predistribution":[
@@ -237,7 +237,7 @@ For details, please refer to 3.5.2
 * Single consensus introduction
 
 
-```json
+```
 {
     "version" : "1"
     , "predistribution":[
