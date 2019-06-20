@@ -528,3 +528,160 @@ The prompts are as follows:
 3. Failure to link the bootNodes node at startup: Note that the bootNodes node must be started first, and then other nodes will be started. Otherwise, the network fails and the startup fails.
 4. The gas you cousume is: XXXX, You need add fee. Add fuel cost by adding --fee XXXX parameter
 
+
+## 4.1 Contract Example 1: Electronic Deposit Contract
+Sample code see: contractsdk/go/example/eleccert.go
+### 4.1.1 Introduction to Electronic Deposit Card
+The application of electronic deposit certificate is mainly the trust problem in the deposit certificate solved by the blockchain, and the deposit certificate can be simply read and written.
+
+### 4.1.2 Read and write operations in the electronic certificate contract
+* Pass the deposit method to the blockchain through the invoke method
+* Through the query method, get the certificate
+
+### 4.1.3 Calling json file example
+#### invoke
+./xchain-cli native invoke -a 'The contents of the args field in json below' --method save -H localhost:37101 eleccert
+
+```go
+{
+    "module_name": "native", // native or wasm
+    "contract_name": "eleccert", // contract name
+    "method_name": "save", // invoke or query
+    "args": {
+        "owner": "aaa", // user name
+        "filehash": "the hash value of the deposit file",
+        "timestamp": "timestamp of deposit"
+    }
+}
+```
+
+#### query
+./xchain-cli native query -a 'args contents' --method query -H localhost:37101 eleccert
+
+```go
+{
+    "module_name": "native", // native or wasm
+    "contract_name": "eleccert", // contract name
+    "method_name": "query", // invoke or query
+    "args": {
+        "owner": "aaa", // user name
+        "filehash": "file hash value"
+    }
+}
+
+\\ output
+{
+    "filehash": "file hash value",
+    "timestamp": "File is stored in timestamp"
+}
+```
+
+## 4.2 Contract Example 2: Digital Asset Trading
+Sample code see: contractsdk/go/example/erc720.go
+### 4.2.1 Introduction to ERC721
+ERC721 is a digital asset contract, and the goods traded are non-homogenous goods.
+Among them, each asset, that is, token_id is unique.
+Similar to collectibles trading
+
+### 4.2.2 What features does the ERC721 have?
+* Inject your own token_id into the transaction pool via the initialize method
+  * Note that token_id must be globally unique
+* Execute different transaction functions through the invoke method
+  * transfer: userA transfers one of its own collection token_id to userB
+  * approve: userA grants the sale permission of one of its own collection token_id to userB
+  * transferFrom: userB sells the token_id to the userC for userA.
+  * approveAll: userA grants the sale rights of all of its collection token_id to userB
+* Execute different query functions through the query method
+  * balanceOf: the number of all collections of userA
+  * totalSupply: the number of all collectibles in the trading pool
+  * approvalOf: number of collectibles authorized by userA to userB
+
+### 4.2.3 Example of calling json file
+#### initialize
+./xchain-cli wasm invoke -a 'The contents of the args field in json below' --method initialize -H localhost:37101 erc721
+```go
+{
+    "module_name": "native", // native or wasm
+    "contract_name": "erc721", // contract name
+    "method_name": "initialize", // initialize or query or invoke
+    "args": {
+        "from": "dudu", // userName
+        "supply": "1,2" // token_ids
+    }
+}
+```
+
+#### invoke
+./xchain-cli native invoke -a 'args content' --method invoke -H localhost:37101 erc721
+```go
+{
+    "module_name": "native", // native or wasm
+    "contract_name": "erc721", // contract name
+    "method_name": "invoke", // initialize or query or invoke
+    "args": {
+        "action": "transfer", // action name
+        "from": "dudu", // usera
+        "to": "chengcheng", // userb
+        "token_id": "1" // token_ids
+    }
+}
+
+{
+    "module_name": "native", // native or wasm
+    "contract_name": "erc721", // contract name
+    "method_name": "invoke", // initialize or query or invoke
+    "args": {
+        "action": "transferFrom", // action name
+        "from": "dudu", // userA
+        "caller": "chengcheng", // userB
+        "to": "miaomiao", // userC
+        "token_id": "1" // token_ids
+    }
+}
+
+{
+    "module_name": "native", // native or wasm
+    "contract_name": "erc721", // contract name
+    "method_name": "invoke", // initialize or query or invoke
+    "args": {
+        "action": "approve", // action name
+        "from": "dudu", // userA
+        "to": "chengcheng", // userB
+        "token_id": "1" // token_ids
+    }
+}
+```
+
+#### query
+./xchain-cli native query -a 'args contents' --method query -H localhost:37101 erc721
+```go
+{
+    "module_name": "native", // native or wasm
+    "contract_name": "erc721", // contract name
+    "method_name": "query", // initialize or query or invoke
+    "args": {
+        "action": "balanceOf", // action name
+        "from": "dudu" // userA
+    }
+}
+
+{
+    "module_name": "native", // native or wasm
+    "contract_name": "erc721", // contract name
+    "method_name": "query", // initialize or query or invoke
+    "args": {
+        "action": "totalSupply" // action name
+    }
+}
+
+{
+    "module_name": "native", // native or wasm
+    "contract_name": "erc721", // contract name
+    "method_name": "query", // initialize or query or invoke
+    "args": {
+        "action": "approvalOf", // action name
+        "from": "dudu", // userA
+        "to": "chengcheng" // userB
+    }
+}
+```
