@@ -468,7 +468,7 @@ If the nodes are consistent in height, the network starts successfully.
 
 3.5.1 is to build a multi-node network with SINGLE consensus. The miner node in the network is node. The XuperUnion system supports pluggable consensus, and by modifying the parameters of the Genesis block, a TDPoS chain can be created. The difference between the following creation block configuration and the single-node creation block configuration is the `config` configuration of the Genesis consensus parameter `genesis_consensus`. The detailed configuration of each configuration parameter is as follows:
 
-```json 
+```
 {
     "version" : "1"
     , "predistribution":[
@@ -504,10 +504,9 @@ If the nodes are consistent in height, the network starts successfully.
 ```
 
 After modifying the parameters of the creation block, delete the contents under ./data/blockchain, and re-create the chain with all three nodes:
-
-   ```
-   ./xchain-cli createChain
-   ```
+```
+./xchain-cli createChain
+```
 Start node first, then start node2 and node3. The TDPoS consensus cluster is successfully started.
   
 ### 3.5.3 Nominating candidates
