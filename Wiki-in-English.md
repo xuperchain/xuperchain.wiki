@@ -436,37 +436,31 @@ Before reading this section, please read Section 5.2, `Single Node Network`. Sec
 
 1. Assume that a network of three nodes is built, and two nodes node2 and node3 are added on the basis of a single node;
 2. Create a deployment path for node2 and node3, and build each node's own deployment directory according to 5.2.1.2.
-3. Query the netUrl of the node and get the node netUrl
-
-   ```
-   ./xchain-cli netUrl get -H 127.0.0.1:37101
-   ```
-
+3. Query the netUrl of the node and get the node netUrl 
+```bash 
+./xchain-cli netUrl get -H 127.0.0.1:37101
+```
 4. Add the node's netUrl to the bootNodes in the p2pv2 configuration of node2 and node3 as follows:
-
-   ```
-   p2pV2:
+```bash 
+p2pV2:
      // port is the port that the node p2p network listens to. If you deploy on a machine, note that the port configuration does not conflict. The node configuration is 47101, node2 and node3 can be set to 47102 and 47103 respectively.
      Port: 47102
      // The node joins the link information of the seed node connected to the network.
      bootNodes:
        - "/ip4/127.0.0.1/tcp/47101/p2p/QmVxeNubpg1ZQjQT8W5yZC9fD7ZB1ViArwvyGUB53sqf8e"
-   ```
-
-5. Set the ports exposed by the node2 and node3 node RPC services.
-   
 ```
+5. Set the ports exposed by the node2 and node3 node RPC services.   
+```bash
    // port is the port that the RPC service listens on when the node starts. If you deploy on a machine, note that the port configuration does not conflict. The node configuration is :37101, node2 and node3 can be set to :37102 and :37103 respectively.
    tcpServer:
      Port: :37102
-   ```
+```
 
 6. Start node2 and node3, check whether the service is normal:
-   
-   ```
+```bash
    ./xchain-cli status -H 127.0.0.1:37102
    ./xchain-cli status -H 127.0.0.1:37103
-   ```
+```
 
 If the nodes are consistent in height, the network starts successfully.
 
@@ -474,8 +468,7 @@ If the nodes are consistent in height, the network starts successfully.
 
 3.5.1 is to build a multi-node network with SINGLE consensus. The miner node in the network is node. The XuperUnion system supports pluggable consensus, and by modifying the parameters of the Genesis block, a TDPoS chain can be created. The difference between the following creation block configuration and the single-node creation block configuration is the `config` configuration of the Genesis consensus parameter `genesis_consensus`. The detailed configuration of each configuration parameter is as follows:
 
-```
-
+```json 
 {
     "version" : "1"
     , "predistribution":[
