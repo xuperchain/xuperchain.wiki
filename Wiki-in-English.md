@@ -94,19 +94,19 @@ There are folders `data`, `logs`, `conf`, `plugins`, and binary files `xchain`, 
 #### 3.2.1.2 Create folders
 
 Directory name|function|remarks
------|:--:|---:
-Node/|root node directory|
---/conf|xchain.yaml: configuration information of the xchain service, plugins.conf: configuration information of the plugin | prevent conflicts, modify the port number as needed during deployment
---/data|Data storage directory, Genesis block information, and examples of consensus and contract|
---/--/blockchain|book directory|
---/--/keys|Address of this node, uniqueness|
---/--/netkeys|Network ID of this node, uniqueness|
---/--/config|Founding consensus using tdpos mode, specifying a single address has the right to block |
---/logs|Program log directory|
---/plugins|so storage directory|
---/xchain|Service Binary Files|
---/xchain-cli|Client Tools|
---/wasm2c|wasm tools|
+|:-----|:--|:---|
+|Node/|root node directory|
+|Node/conf|xchain.yaml: configuration information of the xchain service, plugins.conf: configuration information of the |plugin | prevent conflicts, modify the port number as needed during deployment
+|Node/data|Data storage directory, Genesis block information, and examples of consensus and contract|
+|Node/data/blockchain|book directory|
+|Node/data/keys|Address of this node, uniqueness|
+|Node/data/netkeys|Network ID of this node, uniqueness|
+|Node/data/config|Founding consensus using tdpos mode, specifying a single address has the right to block |
+|Node/logs|Program log directory|
+|Node/plugins|so storage directory|
+|Node/xchain|Service Binary Files|
+|Node/xchain-cli|Client Tools|
+|Node/wasm2c|wasm tools|
 
 #### 3.2.1.3 Create a chain
 ```bash
@@ -811,15 +811,15 @@ The XuperUnion configuration file has three priority levels for reading by defau
 |---|---|
 |consensus| consensus module |
 |crypto| cryptography module |
-|kv|Data Management Module|
+|kv|Data Storage Module|
 |permission|Accounts and Permissions Module|
-|vat| Generate a transaction with a specified height |
-|cmd| client command line |
+|vat| Generate a transaction in a specified height |
+|cmd| client command |
 |contract | Smart Contract Module |
-|data| Configuration files required for binary files |
+|data| Configuration files |
 |pluginmgr| Plugin Management Module |
-|common| Universal Function Modules |
-|ledger| Account Book Module|
+|common| Common Function Modules |
+|ledger| Ledger Module|
 |p2pv2| p2p network module |
 |xmodel| read-write set module |
 |core| Chain Business Logic Module |
@@ -867,8 +867,8 @@ The XuperUnion configuration file has three priority levels for reading by defau
 ## 8.1 Is XuperUnion completely anonymous?
 XuperUnion includes regular AK and contract accounts. Creating a normal AK is free, and creating a contract account requires consumption of Gas. It is completely anonymous for AK operations, and contract accounts are usually tied to several contracts, and the anonymity is worse than AK.
 
-## 8.2 What is the time for XuperUnion to release?
-XuperUnion supports pluggable consensus algorithms, and the default consensus algorithm is TDPOS. For the TDPOS consensus algorithm, the block time is determined by period, alternate_interval, term_interval. Term_interval indicates the time interval for replacing the wheel. The alternate_interval indicates the different candidate replacement interval in each round. The period indicates the internal candidate block interval of the same candidate.
+## 8.2 How long does it take to mine a block of XuperUnion?
+XuperUnion supports pluggable consensus algorithms, and the default consensus algorithm is TDPOS. For the TDPOS consensus algorithm, the block time is determined by period, alternate_interval and term_interval. Term_interval indicates the time interval for replacing the wheel. The alternate_interval indicates the different candidate replacement interval in each round. The period indicates the internal candidate block interval of the same candidate.
 For the Pow algorithm, the block time is determined indirectly by configuring the block difficulty. For the Single algorithm, the block time depends on the configuration parameters in the configuration file.
 
 ## 8.3 Is XuperUnion safe?
