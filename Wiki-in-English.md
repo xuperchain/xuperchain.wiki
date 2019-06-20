@@ -57,7 +57,7 @@ XuperBridge provides a unified chain access interface for all contracts. It is s
 
 # 3. Getting started
 
-## 3.1 Compilation of XuperUnion
+## 3.1 Compiling XuperUnion
 ### 3.1.1 Preparing the environment
 * Install go language compilation environment, version is 1.12 or higher
   * Download address: [@golang](https://golang.org/dl/)
@@ -69,7 +69,7 @@ XuperBridge provides a unified chain access interface for all contracts. It is s
   * Version requires g++4.8.2 or higher
 
 
-### 3.1.2 Compilation steps
+### 3.1.2 Compiling steps
 * Use git to download the source to the local
   * git clone xchain address
 * Compile
@@ -87,7 +87,7 @@ cd output
 
 ## 3.2 Single node network
 
-### 3.2.1 Starting a test network for single-node simulation
+### 3.2.1 Starting a test network with single-node
 #### 3.2.1.1 Getting compiled output
 There are folders `data`, `logs`, `conf`, `plugins`, and binary files `xchain`, `xchain-cli`, and `wasm2c`.
 
@@ -131,14 +131,14 @@ nohup ./xchain &
 #### 3.2.3.1 Create a new account
 
 ```bash
-# Create a normal user, including address, public key, private key
+# Create a user, including address, public key, private key
 ./xchain-cli account newkeys --output data/accounts/bob
-# In the bob directory, you will see the file address, publickey, and privatekey generated.
+# In the bob folder, you will see the file address, publickey, and privatekey.
 
 # Create a contract account
 ## General way
-./xchain-cli account new --desc account.des
-Among them, the contents of account.des are as follows
+./xchain-cli account new --desc account.desc
+The contents of account.desc as following
 {
     "module_name": "xkernel",
     "method_name": "NewAccount",
@@ -147,7 +147,7 @@ Among them, the contents of account.des are as follows
         "acl": "{\"pm\": {\"rule\": 1,\"acceptValue\": 0.6},\"aksWeight\": {\"AK1\": 0.3,\"AK2\" : 0.3}}"
     }
 }
-## Easy way
+## Quick way
 ./xchain-cli account new --account 1111111111111111 // Description: A string of 16 digits
 ```
 
@@ -164,21 +164,21 @@ Among them, the contents of account.des are as follows
 ./xchain-cli transfer --to czojZcZ6cHSiDVJ4jFoZMB1PjKnfUiuFQ --amount 10 --keys data/keys/ -H 127.0.0.1:37101
 ```
 
-#### 3.2.3.4 Query transaction information
+#### 3.2.3.4 Query transaction
 
 ```bash
 # Query the transaction information of txid generated in the previous step
 ./xchain-cli tx query cbbda2606837c950160e99480049e2aec3e60689a280b68a2d253fdd8a6ce931 -H 127.0.0.1:37101
 ```
 
-#### 3.2.3.5 Query block information
+#### 3.2.3.5 Query block
 
 ```bash
 # can query the block id information of the previous transaction
 ./xchain-cli block 0354240c8335e10d8b48d76c0584e29ab604cfdb7b421d973f01a2a49bb67fee -H 127.0.0.1:37101
 ```
 
-#### 3.2.3.6 Initiate multi-signature transactions
+#### 3.2.3.6 Multi-sig transaction
 
 ```bash
 # generate raw tx
@@ -195,9 +195,9 @@ Among them, the contents of account.des are as follows
 ./xchain-cli multisig send --tx tx.out a.sign,b.sign c.sign,d.sign
 ```
 
-### 3.2.4 Frequently Asked Questions
+### 3.2.4 FAQ
 
-* tdpos default consensus, xuper.json file is as follows:
+* `tdpos` default consensus, `xuper.json` file is as following:
 
 ```
 {
@@ -234,8 +234,7 @@ Among them, the contents of account.des are as follows
 
 For details, please refer to 3.5.2
 
-* Single consensus introduction
-
+* `single` default consensus, `xuper.json` file is as following
 
 ```
 {
@@ -262,7 +261,7 @@ For details, please refer to 3.5.2
 }
 ```
 
-## 3.3 Account and Rights Management
+## 3.3 Account and Authorization Management
 ### 3.3.1 Create a contract account
 #### 3.3.1.1 Create a contract account quickly
 
@@ -273,7 +272,7 @@ For details, please refer to 3.5.2
 ```
 ./xchain-cli account new --desc account.json
 ``` 
-The account.json template is as follows:
+The `account.json` template is as follows:
 ```
 {
     "module_name": "xkernel",
@@ -285,8 +284,8 @@ The account.json template is as follows:
 }
 ```
 
-### 3.3.2 Management Contract Account/Contract Method ACL
-#### 3.3.2.1 Reset the ACL of an account/contract method
+### 3.3.2 Management Contract Account and Contract Method ACL
+#### 3.3.2.1 Reset the ACL of an account or contract method
 Take the multi-sig command
 
 Step1: Prepare the ACL json file. The json file has a new ACL configuration. The file name is acl_new.json.
@@ -326,8 +325,8 @@ Step4: post the signed transaction
 ```
 ./xchain-cli acl query --contract contractName --method methodName
 ```
-### 3.3.3 Frequently Asked Questions
-#### 3.3.3.1 When creating a contract account and resetting the ACL of the contract account/contract method, the case of the configuration file:
+### 3.3.3 FAQ
+#### 3.3.3.1 When creating a contract account and resetting the ACL of the contract account or contract method, the configuration files are as following:
 
 ```
 a. Create a contract account, the configuration file is as follows:
@@ -363,9 +362,8 @@ c. Reset the ACL of the contract method. The configuration file is as follows:
 ## 3.4 Development Smart Contract
 
 ### 3.4.1 Writing a contract
-Reference source code examples contractsdk/cpp/example/counter.cc
-          Contractsdk/go/example/counter/counter.go
-Mainly implement any method of a struct to implement your own logic
+Reference source code examples contractsdk/cpp/example/counter.cc and Contractsdk/go/example/counter/counter.go
+Mainly implement any method of a struct to implement your own logic.
 ### 3.4.2 wasm contract
 #### 3.4.2.1 Deployment contract
 ##### 3.4.2.1.1 Compiling
@@ -380,9 +378,9 @@ sh build.sh
 
 In the current directory build, rename the compiled contract binary counter.wasm to counter and put it in a directory node/data/, which is arbitrary.
 
-**Involved in the contract operation will consume gas, need to pay a tip, when you are not sure how much fee to spend at the beginning, you can first add no parameter --fee, execute the prompt need to consume the gas value, the second time specify >=gas Quantity**
+**Deploy contract operation will consume gas, need to pay fee, while you are not sure how much fee to spend at the beginning. You can deploy contract without parameter `--fee` firstly. Then deploy it with flag `--fee`.**
 
-##### 3.4.2.1.2 Deployment
+##### 3.4.2.1.2 Deploy
 **Before the contract is used, the account used must be reserved in advance**
 
 ```bash
@@ -400,13 +398,13 @@ If not enough, you can transfer the assets of the current personal account (data
 ## Follow-up See 3.2.3.6 Subsequent check, sign, send scenarios for multi-signature transactions
 ```
 
-#### 3.4.2.2 Invoke the contract
+#### 3.4.2.2 Invoke contract
 
 ```bash
 # --method refers to the method in the contract sample
 #C++ contract
 ./xchain-cli wasm query -a '{"key":"counter"}' --method get -H localhost:37101 counter
-#方便方式
+# quick way
 #C++ contract
 ./xchain-cli wasm invoke -a '{"key":"counter"}' --method increase -H localhost:37101 counter
 #Multi-signature scene
@@ -430,7 +428,7 @@ GOOS=js GOARCH=wasm go build
 ACL control of contract method See 3.3.3 Setting contract method permission example
 
 ## 3.5 Multi-node network construction
-Before reading this section, please read Section 5.2, `Single Node Network`. Section 5.2 describes the creation of a single-node network. On this basis, build a multi-node network with SINGLE consensus. Other nodes only need to add the p2p network **bootNodes** configuration. If you want to build a chain of TDPoS consensus, you only need to modify the **"genesis_consensus"** configuration parameter in the Genesis block parameters. The relevant steps will be described in detail below.
+Before reading this section, please read Section 5.2, `Single Node Network`. Section 5.2 describes the creation of a single-node network. On this foundation, build a multi-nodes network with SINGLE consensus. Other nodes only need to add the p2p network **bootNodes** configuration. If you want to build a chain of TDPoS consensus, you only need to modify the **genesis_consensus** configuration parameter in the genesis block parameters. The relevant steps will be described in detail below.
 
 ### 3.5.1 p2p network configuration
 
@@ -443,7 +441,7 @@ Before reading this section, please read Section 5.2, `Single Node Network`. Sec
 4. Add the node's netUrl to the bootNodes in the p2pv2 configuration of node2 and node3 as follows:
 ```bash 
 p2pV2:
-     // port is the port that the node p2p network listens to. If you deploy on a machine, note that the port configuration does not conflict. The node configuration is 47101, node2 and node3 can be set to 47102 and 47103 respectively.
+     // port is the port that the node p2p module listened to. If you deploy on a machine, note that the port configuration does not conflict. The node configuration is 47101, node2 and node3 can be set to 47102 and 47103.
      Port: 47102
      // The node joins the link information of the seed node connected to the network.
      bootNodes:
@@ -451,12 +449,12 @@ p2pV2:
 ```
 5. Set the ports exposed by the node2 and node3 node RPC services.   
 ```bash
-   // port is the port that the RPC service listens on when the node starts. If you deploy on a machine, note that the port configuration does not conflict. The node configuration is :37101, node2 and node3 can be set to :37102 and :37103 respectively.
+   // port is the port that the RPC service listens on when the node starting. If you deploy on a machine, note that the port configuration does not conflict. The node configuration is :37101, node2 and node3 can be set to :37102 and :37103.
    tcpServer:
      Port: :37102
 ```
 
-6. Start node2 and node3, check whether the service is normal:
+6. Start node2 and node3, check service status:
 ```bash
    ./xchain-cli status -H 127.0.0.1:37102
    ./xchain-cli status -H 127.0.0.1:37103
@@ -466,7 +464,7 @@ If the nodes are consistent in height, the network starts successfully.
 
 ### 3.5.2 Building a TDPoS Consensus Network
 
-3.5.1 is to build a multi-node network with SINGLE consensus. The miner node in the network is node. The XuperUnion system supports pluggable consensus, and by modifying the parameters of the Genesis block, a TDPoS chain can be created. The difference between the following creation block configuration and the single-node creation block configuration is the `config` configuration of the Genesis consensus parameter `genesis_consensus`. The detailed configuration of each configuration parameter is as follows:
+3.5.1 is to build a multi-node network with SINGLE consensus. The miner node in the network is node. The XuperUnion system supports pluggable consensus, and by modifying the parameters of the genesis block, a TDPoS chain can be created. The difference between the following creation block configuration and the single-node creation block configuration is the `config` configuration of the genesis consensus parameter `genesis_consensus`. The detailed configuration of each configuration parameter is as follows:
 
 ```
 {
@@ -509,13 +507,13 @@ After modifying the parameters of the creation block, delete the contents under 
 ```
 Start node first, then start node2 and node3. The TDPoS consensus cluster is successfully started.
   
-### 3.5.3 Nominating candidates
+### 3.5.3 Nominate candidates
 
 ``` bash
 ./xchain-cli transfer --to=dpzuVdosQrF2kmzumhVeFQZa1aYcdgFpN --name=$chain --desc=./nominate.json --amount=11000002266 --frozen=-1 -H=$host
 ```
 
-Nominate.json
+nominate.json
 
 ``` bash
 {
@@ -533,7 +531,7 @@ Nominate.json
 ./xchain-cli transfer --to=dpzuVdosQrF2kmzumhVeFQZa1aYcdgFpN --desc=./vote.json --amount=$ballots --frozen=-1 --name=$chain -H=$host
 ```
 
-Vote.json
+vote.json
 
 ``` bash
 {
@@ -545,14 +543,14 @@ Vote.json
 }
 ```
 
-### 3.5.5 Cancellation of nomination && Cancellation of voting
+### 3.5.5 revoke nomination && revoke voting
 
 ```bash
 ./bin/xchain transfer --to Y4TmpfV4pvhYT5W17J7TqHSLo6cqq23x3 --desc=./revoke_demo.json --amount=1
 
 ```
 
-Revoke_demo.json
+revoke_demo.json
 
 ``` bash
 {
@@ -564,7 +562,7 @@ Revoke_demo.json
 }
 ```
 
-### 3.5.6 TDPOS result query
+### 3.5.6 Query TDPOS results
 
 ```bash
 ./xchain-cli tdpos -h
@@ -582,7 +580,7 @@ The prompts are as follows:
 
 ```
 
-2. View the order of the blocks in a round
+2. Query the miners of a specific term
 
 ``` bash
 ./xchain-cli tdpos query-checkResult -t=30 --name=$chain -H=$host
@@ -594,29 +592,29 @@ The prompts are as follows:
 ./xchain-cli tdpos query-nominate-records --name=$chain -H=$host -a=dpzuVdosQrF2kmzumhVeFQZa1aYcdgFpN
 ```
 
-4. Nominated inquiry: a record of a candidate being nominated
+4. Query nominated record: a record of a candidate being nominated
 
 ``` bash
 ./xchain-cli tdpos query-nominee-record --name=$chain -H=$host -a=TyYCWDJ1pyV8fA3VyPenCdFdcPmHnwMhx
 ```
 
-5. A valid vote of a voter
+5. Query vote record of a voter
 
 ``` bash
 ./xchain-cli tdpos query-vote-records --name=$chain -H=$host -a=dpzuVdosQrF2kmzumhVeFQZa1aYcdgFpN
 ```
 
-6. A candidate is voted
+6. Query candidate voted records
 
 ``` bash
 ./xchain-cli tdpos query-voted-records --name=$chain -H=$host -a=TyYCWDJ1pyV8fA3VyPenCdFdcPmHnwMhx
 ```
-### 3.5.7 Frequently Asked Questions
+### 3.5.7 FAQ
 
 1. Port conflict: Note that if three nodes are deployed on one machine, the RPC listening port and the p2p listening port of each node need to be set differently to avoid conflicts.
 2. The node public private key conflicts with the node netUrl: Note that the files under different ./data/keys in the network are different from the contents under ./data/netkeys. These two folders are the unique identifiers of the nodes in the network. Each node needs to be generated by itself, otherwise the network startup is abnormal.
 3. Failure to link the bootNodes node at startup: Note that the bootNodes node must be started first, and then other nodes will be started. Otherwise, the network fails and the startup fails.
-4. The gas you cousume is: XXXX, You need add fee. Add fuel cost by adding --fee XXXX parameter
+4. The gas you cousume is: XXXX, You need add fee. Add fuel cost by adding `--fee XXXX` parameter
 
 ## 4.1 Contract Example 1: Electronic Deposit Contract
 Sample code see: contractsdk/go/example/eleccert.go
