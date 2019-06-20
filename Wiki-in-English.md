@@ -717,7 +717,7 @@ The XuperUnion configuration file has three priority levels for reading by defau
     Utxo:
       Cachesize: 5000 //Utxo memory cache size setting
       tmplockSeconds: 60 //GenerateTx temporary lock period, the default is 60 seconds
-   ```
+```
 
 ## 5.3 Description of each module
 |Module|Function description|
