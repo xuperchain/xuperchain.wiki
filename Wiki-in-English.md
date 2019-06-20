@@ -396,3 +396,130 @@ Before reading this section, please read Section 5.2, “Single Node Network”.
    If the nodes are consistent in height, the network starts successfully.
 
 
+### 3.5.2 Building a TDPoS Consensus Network
+3.5.1 is to build a multi-node network with SINGLE consensus. The miner node in the network is node. The XuperUnion system supports pluggable consensus, and by modifying the parameters of the Genesis block, a TDPoS chain can be created. The difference between the following creation block configuration and the single-node creation block configuration is the `config` configuration of the Genesis consensus parameter `genesis_consensus`. The detailed configuration of each configuration parameter is as follows:
+   ```
+
+{
+    "version" : "1"
+    , "predistribution":[
+        {
+            "address" : "mahtKhdV5SZP4FveEBzX7j6FgUGfBS9om"
+            , "quota" : "100000000000000000000"
+        }
+    ]
+    , "maxblocksize" : "128"
+    , "award" : "1000000"
+    , "decimals" : "8"
+    , "award_decay": {
+        "height_gap": 31536000,
+        "ratio": 1
+    }, "genesis_consensus":{
+        "name": "tdpos",
+        "config": {
+                "timestamp": "1548123921000000000", // tdpos consensus initial time, declare the start timestamp of the tdpos consensus, it is recommended to set a timestamp that is not past.
+                "proposer_num": "3", / / ​​The number of miners elected in each round, if a round of voting is not enough to select enough miners, the previous round of miners is reused by default.
+                "period": "3000", / / ​​each miner's continuous out of the block interval
+                "alternate_interval": "6000", // The time interval for switching miners in each round, which needs to be an integer multiple of period
+                "term_interval": "9000", // the interval of the block when switching the wheel, that is, the time interval between the first block of the next miner and the last block of the miner in the next round, which needs to be the integer of the period.
+                "block_num": "200", // The number of consecutive miners in each round during each round
+                "vote_unit_price":"1",// When voting for a nominated candidate, the unit price of each ticket, ie one vote is equal to how many Xuper
+/ / Specify the first round of the initial miners, the number of miners need to meet the number specified by the proposer_num, the specified initial miner needs to exist in the network, otherwise the system will not have a node when the node is out of the block
+                "init_proposer": {
+                        "1": ["RU7Qv3CrecW5waKc1ZWYnEuTdJNjHc43u","XpQXiBNo1eHRQpD9UbzBisTPXojpyzkxn","SDCBba3GVYU7s2VYQVrhMGLet6bobNzbM"]
+                        }
+                }
+        }
+}
+   
+   ```
+After modifying the parameters of the creation block, delete the contents under ./data/blockchain, and re-create the chain with all three nodes:
+   ```
+   ./xchain-cli createChain
+   ```
+Start node first, then start node2 and node3. The TDPoS consensus cluster is successfully started.
+  
+### 3.5.3 Nominating candidates
+``` bash
+./xchain-cli transfer --to=dpzuVdosQrF2kmzumhVeFQZa1aYcdgFpN --name=$chain --desc=./nominate.json --amount=11000002266 --frozen=-1 -H=$host
+```
+Nominate.json
+``` bash
+{
+  "module": "tdpos",
+  "method": "nominate_candidate",
+  "args": {
+    "candidate": "nominate address"
+    }
+}
+```
+### 3.5.4 Vote
+```bash
+./xchain-cli transfer --to=dpzuVdosQrF2kmzumhVeFQZa1aYcdgFpN --desc=./vote.json --amount=$ballots --frozen=-1 --name=$chain -H=$host
+```
+Vote.json
+``` bash
+{
+  "module": "tdpos",
+  "method": "vote",
+  "args" : {
+    "candidates":["nominated address"]
+    }
+}
+```
+### 3.5.5 Cancellation of nomination && Cancellation of voting
+```bash
+./bin/xchain transfer --to Y4TmpfV4pvhYT5W17J7TqHSLo6cqq23x3 --desc=./revoke_demo.json --amount=1
+
+```
+Revoke_demo.json
+``` bash
+{
+    "module": "proposal",
+    "method": "Thaw",
+    "args" : {
+        "txid":"02cd75a721f2589a3ff6768b49650b46fa0b042f970df935b4d28a15aa19e49a" // txid at the time of nomination or voting, there must be only one input for the transaction initiated, and the address needs to be the same as the nomination or voting
+     }
+}
+```
+### 3.5.6 TDPOS result query
+```bash
+./xchain-cli tdpos -h
+```
+The prompts are as follows:
+
+![tdposcommand line](https://imgsa.baidu.com/forum/w%3D580/sign=c0a70badebdde711e7d243fe97eecef4/6590b4fcfc039245c34d5aa78994a4c27c1e2579.jpg)
+
+1. Query candidate information
+``` bash
+./xchain-cli tdpos query-candidates --name=$chain -H=$host
+
+
+```
+2. View the order of the blocks in a round
+``` bash
+./xchain-cli tdpos query-checkResult -t=30 --name=$chain -H=$host
+```
+3. Query nomination information: record of nomination initiated by an address
+``` bash
+./xchain-cli tdpos query-nominate-records --name=$chain -H=$host -a=dpzuVdosQrF2kmzumhVeFQZa1aYcdgFpN
+```
+4. Nominated inquiry: a record of a candidate being nominated
+``` bash
+./xchain-cli tdpos query-nominee-record --name=$chain -H=$host -a=TyYCWDJ1pyV8fA3VyPenCdFdcPmHnwMhx
+```
+5. A valid vote of a voter
+``` bash
+./xchain-cli tdpos query-vote-records --name=$chain -H=$host -a=dpzuVdosQrF2kmzumhVeFQZa1aYcdgFpN
+```
+6. A candidate is voted
+``` bash
+./xchain-cli tdpos query-voted-records --name=$chain -H=$host -a=TyYCWDJ1pyV8fA3VyPenCdFdcPmHnwMhx
+```
+
+### 3.5.7 Frequently Asked Questions
+1. Port conflict: Note that if three nodes are deployed on one machine, the RPC listening port and the p2p listening port of each node need to be set differently to avoid conflicts.
+2. The node public private key conflicts with the node netUrl: Note that the files under different ./data/keys in the network are different from the contents under ./data/netkeys. These two folders are the unique identifiers of the nodes in the network. Each node needs to be generated by itself, otherwise the network startup is abnormal.
+3. Failure to link the bootNodes node at startup: Note that the bootNodes node must be started first, and then other nodes will be started. Otherwise, the network fails and the startup fails.
+4. The gas you cousume is: XXXX, You need add fee. Add fuel cost by adding --fee XXXX parameter
+
