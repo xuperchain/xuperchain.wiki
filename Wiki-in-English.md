@@ -370,11 +370,13 @@ Before reading this section, please read Section 5.2, “Single Node Network”.
 1. Assume that a network of three nodes is built, and two nodes node2 and node3 are added on the basis of a single node;
 2. Create a deployment path for node2 and node3, and build each node's own deployment directory according to 5.2.1.2.
 3. Query the netUrl of the node and get the node netUrl
+
    ```
    ./xchain-cli netUrl get -H 127.0.0.1:37101
    ```
 4. Add the node's netUrl to the bootNodes in the p2pv2 configuration of node2 and node3 as follows:
-   ```
+   
+```
    p2pV2:
      // port is the port that the node p2p network listens to. If you deploy on a machine, note that the port configuration does not conflict. The node configuration is 47101, node2 and node3 can be set to 47102 and 47103 respectively.
      Port: 47102
