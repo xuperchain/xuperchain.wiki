@@ -274,7 +274,7 @@ For details, please refer to 3.5.2
 ./xchain-cli account new --desc account.json
 ``` 
 The account.json template is as follows:
-```json
+```
 {
     "module_name": "xkernel",
     "method_name": "NewAccount",
