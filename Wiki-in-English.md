@@ -741,3 +741,34 @@ The XuperUnion configuration file has three priority levels for reading by defau
 |utxo| utxo virtual machine module|
 |xvm| virtual machine module |
 
+
+## 6.1 Node rpc interface (see: pb/xchain.proto for details)
+
+|API|Features|
+|:---|:----|
+|rpc PostTx(TxStatus) returns (CommonReply)|Verify a transaction and forward it to a nearby network node|
+|rpc BatchPostTx(BatchTxs) returns (CommonReply)|Verify a batch of transactions and forward them to nearby network nodes |
+|rpc QueryAcl(AclStatus) returns (AclStatus)|Query contract account/contract method Acl|
+|rpc QueryTx(TxStatus) returns (TxStatus)|Query a transaction|
+|rpc GetBalance(AddressStatus) returns (AddressStatus)|Query available balances|
+|rpc GetFrozenBalance(AddressStatus) returns (AddressStatus)|Query frozen balances|
+|rpc GetBlock(BlockID) returns (Block)|Get a specific block from the current ledger|
+|rpc GetBlockChainStatus(BCStatus) returns (BCStatus)|Get the latest block data of the ledger|
+|rpc GetBlockChains(CommonIn) returns (BlockChains)|Get all the chain names|
+|rpc GetSystemStatus(CommonIn) returns (SystemsStatusReply)|Get System Status|
+|rpc GetNetURL(CommonIn) returns (RawUrl)|Get the url of a node in the blockchain network|
+|rpc SelectUTXO(UtxoInput) returns(UtxoOutput)|Query whether the balance corresponding to an address/contract account is sufficient |
+
+## 6.2 Developer Interface (see details: contractsdk/pb/contract.proto)
+
+|API|Features|
+|:---|:----|
+|rpc PutObject(PutRequest) returns (PutResponse)|Generate a read plus a write|
+|rpc GetObject(GetRequest) returns (GetResponse)|Generate a read request|
+|rpc DeleteObject(DeleteRequest) returns (DeleteResponse)|Generate a read plus a special write |
+|rpc NewIterator(IteratorRequest) returns (IteratorResponse)|Read the iteration key |
+|rpc QueryTx(QueryTxRequest) returns (QueryTxResponse)|Query transaction|
+|rpc QueryBlock(QueryBlockRequest) returns (QueryBlockResponse)|Query Block|
+|rpc ContractCall(ContractCallRequest) returns (ContractCallResponse)|Contract Call|
+|rpc Ping(PingRequest) returns (PingResponse)|Detect whether it is alive|
+
