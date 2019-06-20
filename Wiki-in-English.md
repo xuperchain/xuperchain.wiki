@@ -36,3 +36,199 @@ In order to get the read-write set of the contract at runtime, the XuperModel pr
 ## 2.5 XuperBridge
 XuperBridge provides a unified chain access interface for all contracts. It is similar in abstract way to the Linux kernel corresponding to the application, the kernel code is a copy, and the application can be implemented in various languages, such as go, c. Analogy to contract is the function of various contracts, such as KV access, QueryBlock, QueryTx, etc. These requests are executed by communicating with xchain, so that the various contract virtual machines implemented on them need only be purely stateless. Contract code execution.
 ![XuperBridge](https://imgsa.baidu.com/forum/w%3D580/sign=6afae5fbf8246b607b0eb27cdbfa1a35/414fe7ee76c6a7ef1ae8138ef3faaf51f2de6628.jpg)
+
+
+## 3.1 Compilation of XuperUnion
+### 3.1.1 Preparing the environment
+* Install go language compilation environment, version is 1.12 or higher
+  * Download address: [@golang](https://golang.org/dl/)
+* Install git
+  * Download address: [@git](https://git-scm.com/download)
+* Install g++
+  * Version requires g++4.8.2 or higher
+
+### 3.1.2 Compilation steps
+* Use git to download the source to the local
+  * git clone xchain address
+* Excuting an order
+```bash
+Cd github.com/xuperchain/xuperunion
+Make
+```
+  * Get output xchain and xchain-cli
+
+## 3.2 Single node network
+
+### 3.2.1 Starting a test network for single-node simulation
+#### 3.2.1.1 Getting compiled output
+In the current directory:
+The main directories are data, logs, conf, plugins, and the binary files are xchain, xchain-cli, and wasm2c.
+
+#### 3.2.1.2 Creating a directory
+Directory name|function|remarks
+-----|:--:|---:
+Node/|root node directory|
+-----/conf|xchain.yaml: configuration information of the xchain service, plugins.conf: configuration information of the plugin | prevent conflicts, modify the port number as needed during deployment
+-----/data|Data storage directory, Genesis block information, and examples of consensus and contract|
+-----/-----/blockchain|book directory|
+-----/-----/keys|Address of this node, uniqueness|
+-----/-----/netkeys|Network ID of this node, uniqueness|
+-----/-----/config|Founding consensus using tdpos mode, specifying a single address has the right to block |
+-----/logs|Program log directory|
+-----/plugins|so storage directory|
+-----/xchain|Service Binary Files|
+-----/xchain-cli|Client Tools|
+-----/wasm2c|wasm tools|
+
+#### 3.2.1.3 Creating a chain
+```bash
+# Create xuper chain
+./xchain-cli createChain
+```
+#### 3.2.1.3 Starting the service
+```bash
+#Start service node
+Nohup ./xchain &
+```
+### 3.2.2 Observation block
+```go
+# check service health
+./xchain-cli status -H 127.0.0.1:37101
+```
+### 3.2.3 Testing basic functions
+#### 3.2.3.1 Creating a new account
+```bash
+# Create a normal user, including address, public key, private key
+./xchain-cli account newkeys --output data/accounts/bob
+# In the bob directory, you will see the file address, publickey, and privatekey generated.
+
+# Create a contract account
+## General way
+./xchain-cli account new --desc account.des
+Among them, the contents of account.des are as follows
+{
+    "module_name": "xkernel",
+    "method_name": "NewAccount",
+    "args" : {
+        "account_name": "1111111111111111", //Description: a string of 16 digits
+        "acl": "{\"pm\": {\"rule\": 1,\"acceptValue\": 0.6},\"aksWeight\": {\"AK1\": 0.3,\"AK2\" : 0.3}}"
+    }
+}
+## Easy way
+./xchain-cli account new --account 1111111111111111 // Description: A string of 16 digits
+```
+#### 3.2.3.2 Checking the balance
+```bash
+./xchain-cli account balance --keys data/accounts/bob -H 127.0.0.1:37101
+```
+#### 3.2.3.3 Transfer
+```bash
+# --keys From this address to --to address --amount money
+./xchain-cli transfer --to czojZcZ6cHSiDVJ4jFoZMB1PjKnfUiuFQ --amount 10 --keys data/keys/ -H 127.0.0.1:37101
+```
+#### 3.2.3.4 Querying transaction information
+```bash
+# Query the transaction information of txid generated in the previous step
+./xchain-cli tx query cbbda2606837c950160e99480049e2aec3e60689a280b68a2d253fdd8a6ce931 -H 127.0.0.1:37101
+```
+#### 3.2.3.5 Querying block information
+```bash
+# can query the block id information of the previous transaction
+./xchain-cli block 0354240c8335e10d8b48d76c0584e29ab604cfdb7b421d973f01a2a49bb67fee -H 127.0.0.1:37101
+```
+#### 3.2.3.6 Initiating multi-signature transactions
+```bash
+# generate raw tx
+### data/acl/addrs maintains all the address information related to the operation authority. By default, it reads from this address file and can specify its own file with parameters. This action will generate a tx.out file by default for subsequent commands.
+## An address is initiated
+./xchain-cli multisig gen --to YDYBchKWXpG7HSkHy4YoyzTJnd3hTFBgG --amount 100 --desc contract.desc -H 127.0.0.1:37101
+## initiated from account
+./xchain-cli multisig gen --to YDYBchKWXpG7HSkHy4YoyzTJnd3hTFBgG --amount 100 --desc contract.desc -H 127.0.0.1:37101 --from XC11111111111111@xuper
+# parties can check whether the original transaction is ok before signing, view visual.out
+./xchain-cli multisig check --input tx.out --output visual.out
+#party signature generation signature file
+./xchain-cli multisig sign --keys data/account/bob --output bob.sign
+# Assembled into a complete tx with a signature, and update the ledger, and send it to the neighboring node. eg. The first parameter is the signature file of the initiator, and the second parameter is the signature file of all parties, all of which are comma separated.
+./xchain-cli multisig send --tx tx.out a.sign,b.sign c.sign,d.sign
+```
+### 3.2.4 Frequently Asked Questions
+* tdpos default consensus, xuper.json file is as follows:
+```json
+{
+    "version" : "1"
+    , "predistribution":[
+        {
+            "address" : "dpzuVdosQrF2kmzumhVeFQZa1aYcdgFpN"
+            , "quota" : "100000000000000000000"
+        }
+    ]
+    , "maxblocksize" : "128"
+    , "award" : "1000000"
+    , "decimals" : "8"
+    , "award_decay": {
+        "height_gap": 31536000,
+        "ratio": 1
+    }, "genesis_consensus":{
+    "name": "tdpos",
+    "config": {
+        "timestamp": "1556444792000000000",
+        "proposer_num": "1",
+            "period": "3000",
+                "alternate_interval": "3000",
+                "term_interval": "6000",
+            "block_num": "20",
+            "vote_unit_price": "1",
+            "init_proposer": {
+            "1": ["dpzuVdosQrF2kmzumhVeFQZa1aYcdgFpN"]
+            }
+        }
+    }
+}
+```
+For details, please refer to 3.5.2
+
+
+* Single consensus introduction
+
+```json
+{
+    "version" : "1"
+    , "predistribution":[
+        {
+            "address" : "dpzuVdosQrF2kmzumhVeFQZa1aYcdgFpN" // Genesis Block Producer Address
+            , "quota" : "100000000000000000000" // initial currency amount
+        }
+    ]
+    , "maxblocksize" : "128"
+    , "award" : "428100000000" // Digging rewards
+    , "decimals" : "8"
+    , "award_decay": { // Digging block reward attenuation
+        "height_gap": 31536000,
+        "ratio": 1
+    },"genesis_consensus":{
+        "name": "single", // consensus mechanism
+        "config": {
+                        "miner":"dpzuVdosQrF2kmzumhVeFQZa1aYcdgFpN", // Miner Address
+                        "period": "3000" // block production interval
+                }
+        }
+}
+```
+
+## 3.3 Account and Rights Management
+### 3.3.1 Creating a contract account
+#### 3.3.1.1 Quickly create a contract account
+./xchain-cli account new --account 1111111111111111
+#### 3.3.1.2 Create a contract account according to the json file
+./xchain-cli account new --desc account.json
+The account.json template is as follows:
+```json
+{
+    "module_name": "xkernel",
+    "method_name": "NewAccount",
+    "args" : {
+        "account_name": "1111111111111111",
+        "acl": "{\"pm\": {\"rule\": 1,\"acceptValue\": 0.6},\"aksWeight\": {\"AK1\": 0.5,\"AK2\" : 0.5}}"
+    }
+}
+```
