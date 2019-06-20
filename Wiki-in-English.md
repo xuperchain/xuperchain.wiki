@@ -398,7 +398,10 @@ Before reading this section, please read Section 5.2, “Single Node Network”.
 
 ### 3.5.2 Building a TDPoS Consensus Network
 3.5.1 is to build a multi-node network with SINGLE consensus. The miner node in the network is node. The XuperUnion system supports pluggable consensus, and by modifying the parameters of the Genesis block, a TDPoS chain can be created. The difference between the following creation block configuration and the single-node creation block configuration is the `config` configuration of the Genesis consensus parameter `genesis_consensus`. The detailed configuration of each configuration parameter is as follows:
-   ```
+   
+
+
+```
 
 {
     "version" : "1"
