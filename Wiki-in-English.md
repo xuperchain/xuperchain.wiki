@@ -53,7 +53,7 @@ In order to get the read-write set of the contract at runtime, the XuperModel pr
 
 XuperBridge provides a unified chain access interface for all contracts. It is similar in abstract way to the Linux kernel corresponding to the application, the kernel code is a copy, and the application can be implemented in various languages, such as go, c. Analogy to contract is the function of various contracts, such as KV access, QueryBlock, QueryTx, etc. These requests are executed by communicating with XuperUnion, so that the various contract virtual machines implemented on them need only be purely stateless contract code execution.
 
-![XuperBridge](https://imgsa.baidu.com/forum/w%3D580/sign=6afae5fbf8246b607b0eb27cdbfa1a35/414fe7ee76c6a7ef1ae8138ef3faaf51f2de6628.jpg)
+![XuperBridge](https://github.com/Xuper-Deps/materials/blob/master/images/contract.png?raw=true)
 
 # 3. Getting started
 
