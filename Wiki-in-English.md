@@ -685,3 +685,59 @@ Similar to collectibles trading
     }
 }
 ```
+
+
+## 5.1 How to upgrade the software
+When the version is upgraded, you need to pull the latest code and recompile it. Then replace all the plugins folder, binary file xchain, and xchain-cli and restart them. Note that you need to start the bootNodes node first.
+## 5.2 Configuration File Description
+The XuperUnion configuration file has three priority levels for reading by default:
+ - Default configuration: All configuration items in the system have default configuration information, which is the lowest priority configuration;
+ - Configuration file: By reading the configuration file, you can override the default parameter configuration in the system. The default configuration file is ./conf/xchain.yaml;
+ - Startup parameters: There are some parameters that support the setting of the startup parameters. This setting mode has the highest priority and will overwrite the configuration items in the configuration file.
+
+   ```
+    Log:
+      Filepath: logs // log output directory
+      Filename: xchain // log file name
+      Console: true // whether to promise the console log
+      Level : trace // log level, debug < trace < info < warn < error < crit
+
+    tcpServer:
+      Port: :57404 // Node RPC service listening port
+
+    P2pv2:
+      Port: 47404 // The port on which the node p2p network listens
+      bootNodes: /ip4/127.0.0.1/tcp/47401/p2p/QmXRyKS1BFmneUEuwxmEmHyeCSb7r7gSNZ28gmDXbTYEXK // The node joins the netUrl of the seed node of the network link
+
+    Miner:
+      Keypath: ./data/keys //node address directory
+
+    Datapath: ./data/blockchain //book storage directory
+
+    Utxo:
+      Cachesize: 5000 //Utxo memory cache size setting
+      tmplockSeconds: 60 //GenerateTx temporary lock period, the default is 60 seconds
+   ```
+
+## 5.3 Description of each module
+|Module|Function description|
+|---|---|
+|consensus| consensus module |
+|crypto| cryptography module |
+|kv|Data Management Module|
+|permission|Accounts and Permissions Module|
+|vat| Generate a transaction with a specified height |
+|cmd| client command line |
+|contract | Smart Contract Module |
+|data| Configuration files required for binary files |
+|pluginmgr| Plugin Management Module |
+|common| Universal Function Modules |
+|ledger| Account Book Module|
+|p2pv2| p2p network module |
+|xmodel| read-write set module |
+|core| Chain Business Logic Module |
+|pb|proto definition|
+|server | rpc interface implementation |
+|utxo| utxo virtual machine module|
+|xvm| virtual machine module |
+
