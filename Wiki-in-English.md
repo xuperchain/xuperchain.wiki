@@ -882,14 +882,14 @@ The transaction timing chart is as follows:
 
 ![Transaction flow](https://github.com/ToWorld/xuperchain-image/blob/master/Transaction-flow.png)
 
-In XuperUnion, Transaction is divided into ordinary Transaction and Contract Transaction. The normal Transaction includes SelectUTXO+PostTx, and the contract Transaction includes PreExec (pre-execution) + SelectUTXO+PostTx.
+In XuperUnion, Transaction is divided into ordinary Transaction and Contract Transaction. The ordinary Transaction includes SelectUTXO+PostTx, and the contract Transaction includes PreExec (pre-execution) + SelectUTXO+PostTx.
 
 ## 9.1 Vocabulary
 
 |vocabulary|definition|
 |---|---|
 |Transaction|The smallest unit of operation for making state changes to the blockchain. Usually expressed as ordinary transfer and smart contract calls. |
-| Block (Creation Block, Normal Block, Configuration Block, Current Block) | The smallest acknowledgment unit in the blockchain, consisting of zero or more transactions, and the transactions in one block are all valid. Either all will not take effect. Creation block: The first block on the blockchain, which determines system-level parameters such as allocation rules and consensus algorithms. Configuration block: When you need to upgrade the blockchain system level configuration, the configuration block takes effect. |
+| Block (Creation Block, Ordinary Block, Configuration Block, Current Block) | The smallest acknowledgment unit in the blockchain, consisting of zero or more transactions, and the transactions in one block are all valid. Either all will not take effect. Creation block: The first block on the blockchain, which determines system-level parameters such as allocation rules and consensus algorithms. Configuration block: When you need to upgrade the blockchain system level configuration, the configuration block takes effect. |
 | ledger | storage block data, transaction data. |
 |UTXO|A method of balance accounting. Used to store balance data for an account. |
 | Blockchain | A DAG consisting of several blocks. From the data structure, the blockchain is a DAG. |
