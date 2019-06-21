@@ -880,7 +880,7 @@ The flow chart of the transaction is as follows:
 
 The transaction timing chart is as follows:
 
-![Transaction flow](https://github.com/ToWorld/xuperchain-image/blob/master/Transaction-flow.png)
+![Transaction flow](https://github.com/ToWorld/xuperchain-image/blob/master/Transaction-flow-en.png)
 
 In XuperUnion, Transaction is divided into ordinary Transaction and Contract Transaction. The ordinary Transaction includes SelectUTXO+PostTx, and the contract Transaction includes PreExec (pre-execution) + SelectUTXO+PostTx.
 
