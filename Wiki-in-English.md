@@ -858,6 +858,7 @@ The XuperUnion configuration file has three priority levels for reading by defau
 |rpc QueryBlock(QueryBlockRequest) returns (QueryBlockResponse)|Query Block|
 |rpc ContractCall(ContractCallRequest) returns (ContractCallResponse)|Contract Call|
 |rpc Ping(PingRequest) returns (PingResponse)|Detect whether it is alive|
+|rpc GetCallArgs(GetCallArgsRequest) returns (CallArgs)|Get parameters for calling contract|
 
 ## 7.1 The XuperUnion system architecture diagram is as follows:
 
