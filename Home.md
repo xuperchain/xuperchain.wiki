@@ -22,6 +22,7 @@ Welcome to the xuperunion wiki!
 * [7. 系统架构](https://github.com/xuperchain/xuperunion/wiki/7.-%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84)
 * [8. 常见问题解答](https://github.com/xuperchain/xuperunion/wiki/8.-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94)
 * [9. 词汇表](https://github.com/xuperchain/xuperunion/wiki/9.-%E8%AF%8D%E6%B1%87%E8%A1%A8)
+* [10. 运维文档](https://github.com/xuperchain/xuperunion/wiki/%E8%BF%90%E7%BB%B4%E6%96%87%E6%A1%A3)
 * [附. 评测数据对比](https://github.com/xuperchain/xuperunion/wiki/%E9%99%84-%E8%AF%84%E6%B5%8B%E6%95%B0%E6%8D%AE%E5%AF%B9%E6%AF%94)
 
 
