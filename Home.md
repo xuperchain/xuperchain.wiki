@@ -9,7 +9,7 @@ Welcome to the xuperunion wiki!
   * [2.2 链内并行](https://github.com/xuperchain/xuperunion/wiki/2.-%E5%85%B3%E9%94%AE%E6%A6%82%E5%BF%B5#23-%E9%93%BE%E5%86%85%E5%B9%B6%E8%A1%8C)
   * [2.3 XupreModel](https://github.com/xuperchain/xuperunion/wiki/2.-%E5%85%B3%E9%94%AE%E6%A6%82%E5%BF%B5#24-xupermodel)
   * [2.4 XupreBridge](https://github.com/xuperchain/xuperunion/wiki/2.-%E5%85%B3%E9%94%AE%E6%A6%82%E5%BF%B5#25-xuperbridge)
-  * [2.5 权限系统](https://github.com/xuperchain/xuperunion/wiki/2.-%E5%85%B3%E9%94%AE%E6%A6%82%E5%BF%B5#26-acl%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6%E6%A8%A1%E5%9E%8B)
+  * [2.5 权限系统](https://github.com/xuperchain/xuperunion/wiki/2.-%E5%85%B3%E9%94%AE%E6%A6%82%E5%BF%B5#26-%E8%B4%A6%E6%88%B7%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6%E6%A8%A1%E5%9E%8B)
 * [3. Getting Started](https://github.com/xuperchain/xuperunion/wiki/3.-Getting-Started)
   * [3.1 环境编译](https://github.com/xuperchain/xuperunion/wiki/3.-Getting-Started#31-xuperunion%E7%9A%84%E7%BC%96%E8%AF%91)
   * [3.2 单节点网络搭建](https://github.com/xuperchain/xuperunion/wiki/3.-Getting-Started#32-%E5%8D%95%E8%8A%82%E7%82%B9%E7%BD%91%E7%BB%9C)
