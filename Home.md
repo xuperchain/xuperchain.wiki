@@ -26,6 +26,12 @@ Welcome to the xuperunion wiki!
 * [附. 评测数据对比](https://github.com/xuperchain/xuperunion/wiki/%E9%99%84-%E8%AF%84%E6%B5%8B%E6%95%B0%E6%8D%AE%E5%AF%B9%E6%AF%94)
 
 
+## 超级链测试网络
+
+* [超级链测试网络说明](https://github.com/xuperchain/xuperunion/wiki/%E8%B6%85%E7%BA%A7%E9%93%BE%E6%B5%8B%E8%AF%95%E7%BD%91%E7%BB%9C%E8%AF%B4%E6%98%8E)
+
+* [超级链测试网络使用指南](https://github.com/xuperchain/xuperunion/wiki/%E8%B6%85%E7%BA%A7%E9%93%BE%E6%B5%8B%E8%AF%95%E7%BD%91%E7%BB%9C%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
+
 
 ## XuperUnion 版本发布历史
 
