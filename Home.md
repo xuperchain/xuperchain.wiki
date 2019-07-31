@@ -19,7 +19,7 @@ Welcome to the xuperunion wiki!
 * [4. 开发应用](https://github.com/xuperchain/xuperunion/wiki/4.-%E5%BC%80%E5%8F%91%E5%BA%94%E7%94%A8)
 * [5. 操作指导](https://github.com/xuperchain/xuperunion/wiki/5.-%E6%93%8D%E4%BD%9C%E6%8C%87%E5%AF%BC)
 * [6. 指令介绍(API)](https://github.com/xuperchain/xuperunion/wiki/6.-%E6%8C%87%E4%BB%A4%E4%BB%8B%E7%BB%8D(API))
-* [7. 交易详细描述]（https://github.com/xuperchain/xuperunion/wiki/%E4%BA%A4%E6%98%93%E5%AD%97%E6%AE%B5%E8%AF%A6%E7%BB%86%E8%AF%B4%E6%98%8E）
+* [7. 交易详细描述](https://github.com/xuperchain/xuperunion/wiki/%E4%BA%A4%E6%98%93%E5%AD%97%E6%AE%B5%E8%AF%A6%E7%BB%86%E8%AF%B4%E6%98%8E)
 * [8. 系统架构](https://github.com/xuperchain/xuperunion/wiki/7.-%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84)
 * [9. 常见问题解答](https://github.com/xuperchain/xuperunion/wiki/8.-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94)
 * [10. 词汇表](https://github.com/xuperchain/xuperunion/wiki/9.-%E8%AF%8D%E6%B1%87%E8%A1%A8)
