@@ -1,6 +1,10 @@
 Welcome to the xuperunion wiki!
 [English Version](https://github.com/xuperchain/xuperunion/wiki/Wiki-in-English)
 
+## 新版文档
+
+超级链XuperUnion目前已启用新版文档系统，包含**更新的操作指南和设计文档**，请访问 [新版文档地址](https://xuperchain.readthedocs.io/zh/latest/) 查看。
+
 ## Wiki目录
 
 * [1. XuperUnion介绍](https://github.com/xuperchain/xuperunion/wiki/1.-XuperUnion%E4%BB%8B%E7%BB%8D)
