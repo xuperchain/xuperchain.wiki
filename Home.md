@@ -2,8 +2,6 @@ Welcome to the xuperchain wiki!
 [English Version](https://github.com/xuperchain/xuperchain/wiki/Wiki-in-English)
 
 
-XuperChain 项目整体改名为 XuperChain项目
-
 ## 新版文档
 
 超级链XuperChain目前已启用新版文档系统，包含**更新的操作指南和设计文档**，请访问 [新版文档地址](https://xuperchain.readthedocs.io/zh/latest/) 查看。
