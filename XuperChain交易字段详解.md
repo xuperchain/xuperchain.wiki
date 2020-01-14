@@ -1,6 +1,6 @@
 ## 事务流程
 
-[交易事务流程](https://github.com/xuperchain/xuperunion/wiki/8.-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94#84-xuperunion%E7%9A%84%E4%BA%A4%E6%98%93%E6%97%B6%E5%BA%8F%E5%9B%BE)
+[交易事务流程](https://github.com/xuperchain/xuperchain/wiki/8.-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94#84-xuperchain%E7%9A%84%E4%BA%A4%E6%98%93%E6%97%B6%E5%BA%8F%E5%9B%BE)
 
 ## 交易字段详解
 

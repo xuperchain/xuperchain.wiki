@@ -1,16 +1,16 @@
-# 1. XuperUnion
+# 1. XuperChain
 
 ## 1.1 Introduction
 
-XuperUnion is the first open source project under the XuperChain system and the underlying solution for building a super union network. It introduces a highly flexible blockchain architecture with great transaction performance. 
+XuperChain is the first open source project under the XuperChain system and the underlying solution for building a super union network. It introduces a highly flexible blockchain architecture with great transaction performance. 
 
 Through the creative XuperModel model, it implements the parallel execution and verification of smart contracts. Through the self-developed WASM virtual machine, it achieves the ultimate optimization at the instruction set level. In terms of architecture, modular and pluggable design provides high flexibility for users to build their blockchain solutions for various business scenarios. With the unique XuperBridge technology, multi-language virtual machines can be plugged in to support rich contract development languages. 
 
-In terms of network capabilities, XuperUnion has the ability to deploy globally, communication between nodes is based on encrypted P2P network, supports large-scale nodes. And the underlying ledger supports fork management, automatic convergence consistency. And the consensus algorithm of TDPOS ensures rapid consensus under large-scale nodes. In terms of account security, XuperUnion has a built-in multiple private keys protected account system that supports flexible strategies such as weight accumulation and set operations.
+In terms of network capabilities, XuperChain has the ability to deploy globally, communication between nodes is based on encrypted P2P network, supports large-scale nodes. And the underlying ledger supports fork management, automatic convergence consistency. And the consensus algorithm of TDPOS ensures rapid consensus under large-scale nodes. In terms of account security, XuperChain has a built-in multiple private keys protected account system that supports flexible strategies such as weight accumulation and set operations.
 
 # 2. Key Concepts
-## 2.1 XuperUnion
-XuperUnion is a modular and pluggable blockchain architecture with ingenious features on high performance, solid security, high scalability, multi-language smart contract development and good flexibility.
+## 2.1 XuperChain
+XuperChain is a modular and pluggable blockchain architecture with ingenious features on high performance, solid security, high scalability, multi-language smart contract development and good flexibility.
 
 ## 2.2 Super Node
 Super node is a distributed computing and storage architecture for XuperChain nodes. The entity of the super node can be an organization, a company or a government department. The internal of the super node is a distributed network but it was represented as a single node in XuperChain network. The super node participates in the accounting right competition to ensure the efficiency of the whole network operation. Super node technology utilizes supercomputer and distributed architecture, breaks the single machine limitation, solves the blockchain network computing power and storage problems, and makes the node has unlimited computing power and storage power.
@@ -19,7 +19,7 @@ Super node is a distributed computing and storage architecture for XuperChain no
 
 Super node stores complete information on all historical transactions. As a result, how to support PB-level capacity is very challenging.
 
-XuperUnion's underlying KV storage engine has the following main features:
+XuperChain's underlying KV storage engine has the following main features:
 
 - Transactional table system: flattening by prefix encoding, supports for multi-chain and multi-table, and guarantees atomicity of cross-chain transactions;
 
@@ -29,19 +29,19 @@ XuperUnion's underlying KV storage engine has the following main features:
 
 Under the non-POW consensus mechanism, the main computational load of the super node is transaction up-chain and contract execution. Many blockchain software implements the execution of the transaction and the execution of the contract serially. The optimization to the extreme can only use a single core, and the utilization of hardware is very low. Super nodes use a combination of multi-core parallel computing and distributed computing to improve computational efficiency.
 
-- Multi-core parallel computing: XuperUnion constructs N DAGs for transactions to be packaged through smart contract dependencies. Each DAG's trading and contract execution runs on multiple CPU cores in parallel. Nodes with no path dependencies inside DAG can also be executed in parallel, which can maximize CPU utilization and break the system throughput bottleneck. Parallel chain and reversible sidechain techniques can also effectively utilize multicore concurrency;
+- Multi-core parallel computing: XuperChain constructs N DAGs for transactions to be packaged through smart contract dependencies. Each DAG's trading and contract execution runs on multiple CPU cores in parallel. Nodes with no path dependencies inside DAG can also be executed in parallel, which can maximize CPU utilization and break the system throughput bottleneck. Parallel chain and reversible sidechain techniques can also effectively utilize multicore concurrency;
 
-- Distributed Computing: XuperUnion builds a distributed scheduling cluster for future transaction execution. In-chain parallel transactions and multi-chain transactions can be distributed to the scheduling cluster to take advantage of the scalability of distributed computing.
+- Distributed Computing: XuperChain builds a distributed scheduling cluster for future transaction execution. In-chain parallel transactions and multi-chain transactions can be distributed to the scheduling cluster to take advantage of the scalability of distributed computing.
 
 ## 2.3 Intra-chain parallelism
 
 The implementation of recently blockchain technology is to package everything and execute it sequentially. As smart contracts become more complex, high concurrency will be difficult to achieve if smart contracts are executed sequentially. Sequential execution of smart contracts does not take full advantage of multi-core and distributed computing power, resulting in wasted resources.
 
-XuperUnion builds the interdependent things in the contract into DAG diagrams for easy execution. Control the concurrency of transactions based on the generated DAG graph, maximize resource utilization, and improve contract efficiency.
+XuperChain builds the interdependent things in the contract into DAG diagrams for easy execution. Control the concurrency of transactions based on the generated DAG graph, maximize resource utilization, and improve contract efficiency.
 
 ## 2.4 XuperModel
 
-The reason why XuperUnion can support parallelism contract execution within the chain is due to its underlying self-developed XuperModel data model. XuperModel is a versioned storage model that supports read and write set generation. This model is an evolution of the Bitcoin utxo model. In Bitcoin's utxo model, each transaction needs to reference the output of the earlier transaction in the input field to prove the source of the funds. Similarly, in the XuperModel, the data read by each transaction needs to reference the data written by the previous transaction. In the XuperModel, the input to the transaction represents the data source that was read during the execution of the smart contract, which is the source of the transaction output. The output of the transaction represents the data that the transaction writes to the state database, which will be referenced when future transactions execute smart contracts, as shown in the following figure:
+The reason why XuperChain can support parallelism contract execution within the chain is due to its underlying self-developed XuperModel data model. XuperModel is a versioned storage model that supports read and write set generation. This model is an evolution of the Bitcoin utxo model. In Bitcoin's utxo model, each transaction needs to reference the output of the earlier transaction in the input field to prove the source of the funds. Similarly, in the XuperModel, the data read by each transaction needs to reference the data written by the previous transaction. In the XuperModel, the input to the transaction represents the data source that was read during the execution of the smart contract, which is the source of the transaction output. The output of the transaction represents the data that the transaction writes to the state database, which will be referenced when future transactions execute smart contracts, as shown in the following figure:
 
 ![XuperModel](https://imgsa.baidu.com/forum/w%3D580/sign=b6ed67bcb699a9013b355b3e2d940a58/4f0e422bc65c1038fa9e756abc119313b17e8912.jpg)
 
@@ -51,13 +51,13 @@ In order to get the read-write set of the contract at runtime, the XuperModel pr
 
 ## 2.5 XuperBridge
 
-XuperBridge provides a unified chain access interface for all contracts. It is similar in abstract way to the Linux kernel corresponding to the application, the kernel code is a copy, and the application can be implemented in various languages, such as go, c. Analogy to contract is the function of various contracts, such as KV access, QueryBlock, QueryTx, etc. These requests are executed by communicating with XuperUnion, so that the various contract virtual machines implemented on them need only be purely stateless contract code execution.
+XuperBridge provides a unified chain access interface for all contracts. It is similar in abstract way to the Linux kernel corresponding to the application, the kernel code is a copy, and the application can be implemented in various languages, such as go, c. Analogy to contract is the function of various contracts, such as KV access, QueryBlock, QueryTx, etc. These requests are executed by communicating with XuperChain, so that the various contract virtual machines implemented on them need only be purely stateless contract code execution.
 
 ![XuperBridge](https://github.com/Xuper-Deps/materials/blob/master/images/contract.png?raw=true)
 
 # 3. Getting started
 
-## 3.1 Compiling XuperUnion
+## 3.1 Compiling XuperChain
 ### 3.1.1 Preparing the environment
 * Install go language compilation environment, version is 1.12 or higher
   * Download address: [@golang](https://golang.org/dl/)
@@ -75,7 +75,7 @@ XuperBridge provides a unified chain access interface for all contracts. It is s
 * Compile
 
 ```bash
-cd github.com/xuperchain/xuperunion
+cd github.com/xuperchain/xuperchain
 make
 ```
 
@@ -464,7 +464,7 @@ If the nodes are consistent in height, the network starts successfully.
 
 ### 3.5.2 Building a TDPoS Consensus Network
 
-3.5.1 is to build a multi-node network with SINGLE consensus. The miner node in the network is node. The XuperUnion system supports pluggable consensus, and by modifying the parameters of the genesis block, a TDPoS chain can be created. The difference between the following creation block configuration and the single-node creation block configuration is the `config` configuration of the genesis consensus parameter `genesis_consensus`. The detailed configuration of each configuration parameter is as follows:
+3.5.1 is to build a multi-node network with SINGLE consensus. The miner node in the network is node. The XuperChain system supports pluggable consensus, and by modifying the parameters of the genesis block, a TDPoS chain can be created. The difference between the following creation block configuration and the single-node creation block configuration is the `config` configuration of the genesis consensus parameter `genesis_consensus`. The detailed configuration of each configuration parameter is as follows:
 
 ```
 {
@@ -777,7 +777,7 @@ Similar to collectibles trading
 ## 5.1 How to upgrade the software
 When the version is upgraded, you need to pull the latest code and recompile it. Then replace all the plugins folder, binary file xchain, and xchain-cli and restart them. Note that you need to start the bootNodes node first.
 ## 5.2 Configuration File Description
-The XuperUnion configuration file has three priority levels for reading by default:
+The XuperChain configuration file has three priority levels for reading by default:
  - Default configuration: All configuration items in the system have default configuration information, which is the lowest priority configuration;
  - Configuration file: By reading the configuration file, you can override the default parameter configuration in the system. The default configuration file is ./conf/xchain.yaml;
  - Startup parameters: There are some parameters that support the setting of the startup parameters. This setting mode has the highest priority and will overwrite the configuration items in the configuration file.
@@ -860,22 +860,22 @@ The XuperUnion configuration file has three priority levels for reading by defau
 |rpc Ping(PingRequest) returns (PingResponse)|Detect whether it is alive|
 |rpc GetCallArgs(GetCallArgsRequest) returns (CallArgs)|Get parameters for calling contract|
 
-## 7.1 The XuperUnion system architecture diagram is as follows:
+## 7.1 The XuperChain system architecture diagram is as follows:
 
-![XuperUnion System Architecture](https://github.com/Xuper-Deps/materials/blob/master/images/arch-en.png?raw=true)
+![XuperChain System Architecture](https://github.com/Xuper-Deps/materials/blob/master/images/arch-en.png?raw=true)
 
 
-## 8.1 Is XuperUnion completely anonymous?
-XuperUnion includes regular AK and contract accounts. Creating a normal AK is free, and creating a contract account requires consumption of Resource. It is completely anonymous for AK operations, and contract accounts are usually tied to several contracts, and the anonymity is worse than AK.
+## 8.1 Is XuperChain completely anonymous?
+XuperChain includes regular AK and contract accounts. Creating a normal AK is free, and creating a contract account requires consumption of Resource. It is completely anonymous for AK operations, and contract accounts are usually tied to several contracts, and the anonymity is worse than AK.
 
-## 8.2 How long does it take to mine a block of XuperUnion?
-XuperUnion supports pluggable consensus algorithms, and the default consensus algorithm is TDPOS. For the TDPOS consensus algorithm, the block time is determined by period, alternate_interval and term_interval. Term_interval indicates the time interval for replacing the wheel. The alternate_interval indicates the different candidate replacement interval in each round. The period indicates the internal candidate block interval of the same candidate.
+## 8.2 How long does it take to mine a block of XuperChain?
+XuperChain supports pluggable consensus algorithms, and the default consensus algorithm is TDPOS. For the TDPOS consensus algorithm, the block time is determined by period, alternate_interval and term_interval. Term_interval indicates the time interval for replacing the wheel. The alternate_interval indicates the different candidate replacement interval in each round. The period indicates the internal candidate block interval of the same candidate.
 For the Pow algorithm, the block time is determined indirectly by configuring the block difficulty. For the Single algorithm, the block time depends on the configuration parameters in the configuration file.
 
-## 8.3 Is XuperUnion safe?
-XuperUnion generates a random number and generates a private key and corresponding public key through an elliptic curve algorithm. After SHA256 hashing the public key, use Ripemd160 to generate a hash digest, then use base58 to generate an address, and the public key cannot be used to derive the private key. The address cannot derive the public key. Anonymity is better. At the same time, XuperUnion has developed and implemented a set of permission system based on contract account. Through multi-private key protection, the rich permission model guarantees the security of contract calls.
+## 8.3 Is XuperChain safe?
+XuperChain generates a random number and generates a private key and corresponding public key through an elliptic curve algorithm. After SHA256 hashing the public key, use Ripemd160 to generate a hash digest, then use base58 to generate an address, and the public key cannot be used to derive the private key. The address cannot derive the public key. Anonymity is better. At the same time, XuperChain has developed and implemented a set of permission system based on contract account. Through multi-private key protection, the rich permission model guarantees the security of contract calls.
 
-## 8.4 XuperUnion transaction timing chart
+## 8.4 XuperChain transaction timing chart
 The flow chart of the transaction is as follows:
 ![Transaction flow_chart](https://raw.githubusercontent.com/Xuper-Deps/materials/master/images/posttx.jpg)
 
@@ -883,7 +883,7 @@ The transaction timing chart is as follows:
 
 ![Transaction flow](https://github.com/ToWorld/xuperchain-image/blob/master/Transaction-flow-en.png)
 
-In XuperUnion, Transaction is divided into ordinary Transaction and Contract Transaction. The ordinary Transaction includes SelectUTXO+PostTx, and the contract Transaction includes PreExec (pre-execution) + SelectUTXO+PostTx.
+In XuperChain, Transaction is divided into ordinary Transaction and Contract Transaction. The ordinary Transaction includes SelectUTXO+PostTx, and the contract Transaction includes PreExec (pre-execution) + SelectUTXO+PostTx.
 
 ## 9.1 Vocabulary
 
