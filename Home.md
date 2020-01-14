@@ -10,7 +10,7 @@ XuperUnion 项目整体改名为 XuperChain项目
 
 ## Wiki目录
 
-* [1. XuperChain介绍](https://github.com/xuperchain/xuperchain/wiki/1.-XuperChain%E4%BB%8B%E7%BB%8D)
+* [1. XuperChain介绍](https://github.com/xuperchain/xuperchain/wiki/1.-XuperUnion%E4%BB%8B%E7%BB%8D)
 * [2. 关键概念](https://github.com/xuperchain/xuperchain/wiki/2.-%E5%85%B3%E9%94%AE%E6%A6%82%E5%BF%B5)
   * [2.1 超级节点](https://github.com/xuperchain/xuperchain/wiki/2.-%E5%85%B3%E9%94%AE%E6%A6%82%E5%BF%B5#22-%E8%B6%85%E7%BA%A7%E8%8A%82%E7%82%B9)
   * [2.2 链内并行](https://github.com/xuperchain/xuperchain/wiki/2.-%E5%85%B3%E9%94%AE%E6%A6%82%E5%BF%B5#23-%E9%93%BE%E5%86%85%E5%B9%B6%E8%A1%8C)
