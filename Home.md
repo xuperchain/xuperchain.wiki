@@ -1,13 +1,14 @@
 Welcome to the xuperchain wiki!
 [English Version](https://github.com/xuperchain/xuperchain/wiki/Wiki-in-English)
+XuperUnion 项目整体改名为 XuperChain项目
 
 ## 新版文档
 
-超级链XuperUnion目前已启用新版文档系统，包含**更新的操作指南和设计文档**，请访问 [新版文档地址](https://xuperchain.readthedocs.io/zh/latest/) 查看。
+超级链XuperChain目前已启用新版文档系统，包含**更新的操作指南和设计文档**，请访问 [新版文档地址](https://xuperchain.readthedocs.io/zh/latest/) 查看。
 
 ## Wiki目录
 
-* [1. XuperUnion介绍](https://github.com/xuperchain/xuperchain/wiki/1.-XuperUnion%E4%BB%8B%E7%BB%8D)
+* [1. XuperChain介绍](https://github.com/xuperchain/xuperchain/wiki/1.-XuperChain%E4%BB%8B%E7%BB%8D)
 * [2. 关键概念](https://github.com/xuperchain/xuperchain/wiki/2.-%E5%85%B3%E9%94%AE%E6%A6%82%E5%BF%B5)
   * [2.1 超级节点](https://github.com/xuperchain/xuperchain/wiki/2.-%E5%85%B3%E9%94%AE%E6%A6%82%E5%BF%B5#22-%E8%B6%85%E7%BA%A7%E8%8A%82%E7%82%B9)
   * [2.2 链内并行](https://github.com/xuperchain/xuperchain/wiki/2.-%E5%85%B3%E9%94%AE%E6%A6%82%E5%BF%B5#23-%E9%93%BE%E5%86%85%E5%B9%B6%E8%A1%8C)
@@ -38,7 +39,7 @@ Welcome to the xuperchain wiki!
 * [超级链测试环境使用指南](https://github.com/xuperchain/xuperchain/wiki/%E8%B6%85%E7%BA%A7%E9%93%BE%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
 
 
-## XuperUnion 版本发布历史
+## XuperChain 版本发布历史
 
 |版本号|发布时间|下载地址|
 |---|---|---|
