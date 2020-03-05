@@ -43,7 +43,7 @@ Welcome to the xuperchain wiki!
 
 |版本号|发布时间|下载地址|
 |---|---|---|
-|v3.6.0|2019-03-05|https://github.com/xuperchain/xuperchain/releases/tag/v3.6.0|
+|v3.6.0|2020-03-05|https://github.com/xuperchain/xuperchain/releases/tag/v3.6.0|
 |v3.5.0|2020-02-19|https://github.com/xuperchain/xuperchain/releases/tag/v3.5.0|
 |v3.4.0|2019-12-13|https://github.com/xuperchain/xuperchain/releases/tag/v3.4.0|
 |v3.3.0|2019-10-17|https://github.com/xuperchain/xuperchain/releases/tag/v3.3.0|
