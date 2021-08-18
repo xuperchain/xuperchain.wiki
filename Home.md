@@ -4,7 +4,7 @@ Welcome to the xuperchain wiki!
 
 ## 新版文档
 
-超级链XuperChain目前已启用新版文档系统，包含**更新的操作指南和设计文档**，请访问 [新版文档地址](https://xuperchain.readthedocs.io/zh/latest/) 查看。
+超级链XuperChain目前已启用新版文档系统，包含**更新的操作指南和设计文档**，请访问 [新版文档地址](https://xuper.baidu.com/n/xuperdoc/index.html) 查看。
 
 ## Wiki目录
 
